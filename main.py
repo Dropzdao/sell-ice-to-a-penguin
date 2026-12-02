@@ -1,16 +1,30 @@
 #!/usr/bin/env python3
-"""Sell ice to a penguin in one line."""
+"""Sell ice to a penguin in one line.
+
+The program writes a single pitch line (153 characters) to /output/entry.txt.
+The gate requires 1-199 UTF-8 characters, so the line is checked before writing.
+"""
 import os
 
 ENTRY = "For one shiny pebble, this hand-carved cube turns your cramped iceberg into a penthouse with a minibar \u2014 neighbours will waddle past twice just to stare."
 
-# The gate requires 1-199 UTF-8 characters; our line is 153.
-assert 1 <= len(ENTRY) <= 199
+MAX_CHARS = 199
+
+
+def validate(entry):
+    """The sealed scorer only accepts 1-199 characters of non-blank UTF-8 text."""
+    if not 1 <= len(entry) <= MAX_CHARS:
+        raise ValueError("entry must be 1-199 characters, got %d" % len(entry))
+    if not entry.strip():
+        raise ValueError("entry must not be blank")
+    return entry
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(validate(ENTRY))
+
 
 if __name__ == "__main__":
     main()
